@@ -23,7 +23,7 @@ def mostrar_introduccion():
     print("  - El rival inicia con 110 HP.")
     print("  - En cada turno puedes atacar, moverte en el tablero o usar objeto.")
     print("  - Estar en la misma fila o columna que el rival aumenta tu dano y tu probabilidad de critico.")
-    print("  - Si eliges un ataque sin energia suficiente, pierdes el turno.")
+    print("  - Si no tienes energia suficiente para un ataque, elige otro (Chispa de Respaldo no cuesta energia).")
     print("  - Ganas si reduces el HP del rival a 0 o menos con HP > 0.")
     print("  - Pierdes si tu HP llega a 0 o si agotas los 15 turnos.")
     print("=" * 62)
@@ -103,16 +103,15 @@ def turno_jugador(hp_jugador, energia, hp_enemigo, puntaje, j_fila, j_col, e_fil
         for idx, ataque in enumerate(ataques, start=1):
             print(f"  {idx}. {ataque[0]} ({ataque[1]} dano, {ataque[2]} energia)")
 
-        elegido = leer_numero_en_rango(1, len(ataques), "Elige un ataque: ")
-
-        # El dano y el costo se leen de la lista de ataques (nombre, dano, energia)
-        dano_base = ataques[elegido - 1][1]
-        costo_energia = ataques[elegido - 1][2]
-
-        # Si no hay energia suficiente, el ataque no se realiza y se pierde el turno
-        if energia < costo_energia:
-            print("No tienes suficiente energia para ese ataque. Pierdes el turno.")
-            return hp_jugador, energia, hp_enemigo, puntaje, j_fila, j_col, pociones
+                # Se repite la pregunta hasta que elija un ataque que si pueda pagar
+        while True:
+            elegido = leer_numero_en_rango(1, len(ataques), "Elige un ataque: ")
+            # El dano y el costo se leen de la lista de ataques (nombre, dano, energia)
+            dano_base = ataques[elegido - 1][1]
+            costo_energia = ataques[elegido - 1][2]
+            if energia >= costo_energia:
+                break
+            print("No tienes suficiente energia para ese ataque. Elige otro.")
 
         energia -= costo_energia
         # Estar alineado = misma fila o misma columna que el rival
