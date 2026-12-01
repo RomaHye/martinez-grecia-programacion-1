@@ -92,7 +92,7 @@ def calcular_dano(dano_base, alineado, es_critico):
 def turno_jugador(hp_jugador, energia, hp_enemigo, puntaje, j_fila, j_col, e_fila, e_col, ataques, pociones):
     """Ejecuta el turno del jugador y devuelve los estados actualizados."""
     print("\n--- TU TURNO ---")
-    print("1. Atacar")
+    print(f"1. Atacar [Energia: {energia}]")
     print("2. Moverse en la arena (1 = Arriba, 2 = Abajo, 3 = Izquierda, 4 = Derecha)")
     print(f"3. Usar Parche de Codigo (+30 HP) [Disponibles: {pociones}]")
 
