@@ -103,7 +103,7 @@ def turno_jugador(hp_jugador, energia, hp_enemigo, puntaje, j_fila, j_col, e_fil
         for idx, ataque in enumerate(ataques, start=1):
             print(f"  {idx}. {ataque[0]} ({ataque[1]} dano, {ataque[2]} energia)")
 
-                # Se repite la pregunta hasta que elija un ataque que si pueda pagar
+        # Se repite la pregunta hasta que elija un ataque que si pueda pagar
         while True:
             elegido = leer_numero_en_rango(1, len(ataques), "Elige un ataque: ")
             # El dano y el costo se leen de la lista de ataques (nombre, dano, energia)
@@ -166,7 +166,7 @@ def turno_jugador(hp_jugador, energia, hp_enemigo, puntaje, j_fila, j_col, e_fil
     return hp_jugador, energia, hp_enemigo, puntaje, j_fila, j_col, pociones
 
 
-def jugar_batalla():
+def jugar_batalla(nombre):
     """Gestiona el ciclo principal de la batalla y devuelve (gano, puntaje_final)."""
     arena = crear_tablero_batalla()
     hp_jugador = 100
@@ -228,23 +228,27 @@ def jugar_batalla():
         # Bono de puntos por cada turno que sobro
         bono = turnos_restantes * 10
         puntaje += bono
-        print(f"¡Victoria! Derrotaste al Glitch Soberano (+{bono} pts por turnos restantes).")
+        print(f"¡Victoria, {nombre}! Derrotaste al Glitch Soberano (+{bono} pts por turnos restantes).")
         return True, puntaje
 
     if hp_jugador <= 0:
-        print("Derrota: tu sistema llego a 0 HP.")
+        print(f"Derrota, {nombre}: tu sistema llego a 0 HP.")
     else:
-        print("Derrota: se agotaron los 15 turnos antes de derrotar al rival.")
+        print(f"Derrota, {nombre}: se agotaron los 15 turnos antes de derrotar al rival.")
     return False, puntaje
 
 
 def main():
     """Funcion principal que controla la repeticion del juego."""
+    # Se pide el nombre una sola vez y se pasa a la batalla como parametro
+    nombre = input("Nombre del jugador: ").strip()
+    if nombre == "":
+        nombre = "Jugador"
     mostrar_introduccion()
     jugar_de_nuevo = True
 
     while jugar_de_nuevo:
-        gano, puntaje_final = jugar_batalla()
+        gano, puntaje_final = jugar_batalla(nombre)
         estado = "GANASTE" if gano else "PERDISTE"
         print(f"Estado final: {estado} | Puntaje total: {puntaje_final}")
 
